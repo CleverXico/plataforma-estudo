@@ -29,6 +29,7 @@ Regras:
 - Nunca peças dados pessoais (morada, telefone, escola, fotografias).`,
     messages: await convertToModelMessages(recentes),
     maxOutputTokens: 1200,
+    onError: ({ error }) => console.error("Erro no tutor:", error),
   });
 
   return createUIMessageStreamResponse({ stream: toUIMessageStream({ stream: result.stream }) });
