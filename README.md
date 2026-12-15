@@ -27,7 +27,7 @@ Os alunos com nome de utilizador entram com esse nome; internamente o email é `
 NEXT_PUBLIC_SUPABASE_URL=
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=
 ```
-No Vercel, o AI Gateway autentica por OIDC. Em local, defina `AI_GATEWAY_API_KEY`.
+Tutor e geração de conteúdos: se `OPENAI_API_KEY` estiver definida, usa a OpenAI (gpt-5.4-mini / gpt-5.4); caso contrário, o AI Gateway do Vercel (Claude), que autentica por OIDC.
 
 ## Desenvolvimento
 ```

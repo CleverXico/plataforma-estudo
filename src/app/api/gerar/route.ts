@@ -1,3 +1,4 @@
+import { modeloConteudos } from "@/lib/ia";
 import { generateText, Output } from "ai";
 import { z } from "zod";
 import { obterPerfil } from "@/lib/perfil";
@@ -26,7 +27,7 @@ export async function POST(req: Request) {
 
   try {
     const { output } = await generateText({
-      model: "anthropic/claude-opus-5.5",
+      model: modeloConteudos(),
       output: Output.object({ schema: esquema }),
       system: "És um professor português experiente que escreve materiais de estudo rigorosos, alinhados com as Aprendizagens Essenciais da Direção-Geral da Educação. Escreves sempre em português de Portugal (nunca do Brasil), sem gerúndio, e com linguagem adequada à idade do aluno.",
       prompt: `Cria materiais de estudo para:

@@ -1,3 +1,4 @@
+import { modeloTutor } from "@/lib/ia";
 import { streamText, convertToModelMessages, createUIMessageStreamResponse, toUIMessageStream, type UIMessage } from "ai";
 import { obterPerfil } from "@/lib/perfil";
 import { cicloDoAno } from "@/lib/constantes";
@@ -16,7 +17,7 @@ export async function POST(req: Request) {
     : "O utilizador é um adulto (encarregado de educação ou professor) que quer apoiar o estudo.";
 
   const result = streamText({
-    model: "anthropic/claude-sonnet-5.5",
+    model: modeloTutor(),
     system: `És o tutor da Estudar+, uma plataforma de estudo para alunos portugueses do 1.º ao 12.º ano.
 Responde SEMPRE em português de Portugal (nunca em português do Brasil): usa "tu" com os alunos, "ecrã", "facto", "equipa", "fixe" só se adequado, e evita o gerúndio (prefere "estou a fazer" a "estou fazendo").
 ${nivel}
