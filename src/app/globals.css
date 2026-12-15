@@ -1,26 +1,41 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --font-sans: var(--font-nunito);
+  --color-marca: #4f46e5;
+  --color-marca-escura: #3730a3;
+  --color-sol: #f59e0b;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: #f8fafc;
+  color: #0f172a;
 }
+
+.cartao {
+  @apply rounded-2xl border border-slate-200 bg-white p-5 shadow-sm;
+}
+.botao {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl bg-marca px-4 py-2.5 font-bold text-white shadow-sm transition hover:bg-marca-escura disabled:opacity-50;
+}
+.botao-secundario {
+  @apply inline-flex items-center justify-center gap-2 rounded-xl border border-slate-300 bg-white px-4 py-2.5 font-bold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50;
+}
+.campo {
+  @apply w-full rounded-xl border border-slate-300 bg-white px-3 py-2.5 outline-none focus:border-marca focus:ring-2 focus:ring-indigo-100;
+}
+.rotulo {
+  @apply mb-1 block text-sm font-bold text-slate-700;
+}
+.prosa h2 { @apply mb-3 text-2xl font-extrabold text-slate-900; }
+.prosa h3 { @apply mt-5 mb-2 text-lg font-bold text-slate-800; }
+.prosa p { @apply my-2 leading-relaxed; }
+.prosa ul, .prosa ol { @apply my-2 ml-6 space-y-1; }
+.prosa ul { @apply list-disc; }
+.prosa ol { @apply list-decimal; }
+.prosa strong { @apply font-extrabold text-slate-900; }
+.prosa blockquote { @apply my-3 border-l-4 border-indigo-300 bg-indigo-50 px-4 py-2 italic; }
+.prosa table { @apply my-3 w-full border-collapse text-sm; }
+.prosa th, .prosa td { @apply border border-slate-200 px-2 py-1 text-left; }
+.prosa th { @apply bg-slate-100; }
+.prosa code { @apply rounded bg-slate-100 px-1; }
